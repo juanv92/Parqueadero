@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Parqueadero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Control y Pago de Parqueadero</h1>
+        <p class="horario-info">Horario de atención: 6:00 am a 11:30 pm</p>
+        
+        <form id="parqueaderoForm">
+            <!-- Tipo de Vehículo -->
+            <div class="form-group">
+                <label for="tipoVehiculo">Tipo de Vehículo:</label>
+                <select id="tipoVehiculo" required>
+                    <option value="" disabled selected>Seleccione una opción</option>
+                    <option value="automovil">Automóvil ($110/min)</option>
+                    <option value="moto">Moto ($80/min)</option>
+                </select>
+            </div>
+
+            <!-- Placa -->
+            <div class="form-group">
+                <label for="placa">Placa del Vehículo:</label>
+                <input type="text" id="placa" placeholder="Ej: ABC123" required>
+            </div>
+
+            <!-- Horas -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="horaIngreso">Hora de Ingreso:</label>
+                    <input type="time" id="horaIngreso" min="06:00" max="23:30" required>
+                </div>
+                <div class="form-group">
+                    <label for="horaSalida">Hora de Salida:</label>
+                    <input type="time" id="horaSalida" min="06:00" max="23:30" required>
+                </div>
+            </div>
+
+            <!-- Pico y Placa -->
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="tienePicoYPlaca">
+                <label for="tienePicoYPlaca">¿Tiene restricción vehicular (Pico y Placa) hoy? <span class="descuento-tag">25% Dcto</span></label>
+            </div>
+
+            <!-- Dinero Ingresado -->
+            <div class="form-group">
+                <label for="dineroIngresado">Dinero Ingresado por el Cliente ($):</label>
+                <input type="number" id="dineroIngresado" placeholder="Ej: 50000" min="0" required>
+            </div>
+
+            <button type="submit" class="btn-calcular">Calcular y Procesar Pago</button>
+        </form>
+
+        <!-- Contenedor del Recibo resultante -->
+        <div id="resultado" class="resultado-box hidden">
+            <!-- El contenido se generará dinámicamente con JavaScript -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
